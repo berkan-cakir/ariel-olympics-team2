@@ -30,6 +30,7 @@ from ariel.utils.tracker import Tracker
 from controller import CONTROLLERS, Brain, BrainConfig, MLPCameraBrain
 from bodies.lab_spider import spider_with_blocks_diag
 from bodies.champion import champion
+from bodies.dog import dog
 
 GOAL = 3.0  # m, straight-line distance from the start in any direction
 TIME_LIMIT = 30.0  # s of control to cover GOAL
@@ -202,6 +203,48 @@ def grass_with_ball() -> BaseWorld:
     return world
 
 
+def bumps_with_ball() -> BaseWorld:
+    world = silicone_bumps()
+
+    ball = world.spec.worldbody.add_body(name="ball", pos=[0.0, -4.0, .1])
+    ball.add_geom(
+        name="target_ball",
+        type=mj.mjtGeom.mjGEOM_SPHERE,
+        size=[.05, 0, 0],
+        rgba=[1, 1, 0, 1]
+    )
+
+    return world
+
+
+def grass_slope_with_ball() -> BaseWorld:
+    world = grass_slope()
+
+    ball = world.spec.worldbody.add_body(name="ball", pos=[0.0, -4.0, 1])
+    ball.add_geom(
+        name="target_ball",
+        type=mj.mjtGeom.mjGEOM_SPHERE,
+        size=[.05, 0, 0],
+        rgba=[1, 1, 0, 1]
+    )
+
+    return world
+
+
+def track_with_ball() -> BaseWorld:
+    world = track()
+
+    ball = world.spec.worldbody.add_body(name="ball", pos=[0.0, -4.0, .3])
+    ball.add_geom(
+        name="target_ball",
+        type=mj.mjtGeom.mjGEOM_SPHERE,
+        size=[.05, 0, 0],
+        rgba=[1, 1, 0, 1]
+    )
+
+    return world
+
+
 def pyramid(side: float, height: float, angle: float) -> np.ndarray:
     reach = int(np.ceil(side / np.sqrt(3) / BUMP_CELL))
     offsets = np.arange(-reach, reach + 1) * BUMP_CELL
@@ -268,6 +311,9 @@ WORLDS: dict[int, Callable[[], BaseWorld]] = {
     9: grass_slope,
     10: track,
     11: grass_with_ball,
+    12: bumps_with_ball,
+    13: grass_slope_with_ball,
+    14: track_with_ball,
 }
 
 

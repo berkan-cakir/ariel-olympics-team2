@@ -103,4 +103,18 @@ def champion() -> CoreModule:
         body=br3_foot.body,
         prefix="br3_foot_",
     )
+
+    br_stabilizer = HingeModule(index=17)
+    br_stabilizer.rotate(90)
+    br3_foot.sites[ModuleFaces.TOP].attach_body(
+        body=br_stabilizer.body,
+        prefix="br_stabilizer_",
+    )
+    bl_stabilizer = HingeModule(index=18)
+    bl_stabilizer.rotate(90)
+    bl3_foot.sites[ModuleFaces.TOP].attach_body(
+        body=bl_stabilizer.body,
+        prefix="bl_stabilizer_",
+    )
+
     return core
