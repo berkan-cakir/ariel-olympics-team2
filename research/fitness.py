@@ -82,6 +82,7 @@ PREBUILT_BODIES: dict[str, Callable[[], CoreModule]] = {
     "turtle": john_set.turtle,
     "spider_diag_blocks": spider_with_blocks_diag,
     "champion": champion,
+    "dog": dog
 }
 
 
