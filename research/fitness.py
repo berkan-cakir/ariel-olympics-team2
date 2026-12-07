@@ -425,7 +425,7 @@ def lateral_drift(path: np.ndarray) -> float:
 
 
 def score(path: np.ndarray, lateral_penalty: float, env_id: int = 0) -> float:
-    if WORLDS[env_id] is track:
+    if WORLDS[env_id] is track or WORLDS[env_id] is track_with_ball:
         return track_speed(path)
     # Floored at 0, the score of an unstable simulation, so drifting is never worse than blowing up
     return max(0.0, race_speed(path) - lateral_penalty * lateral_drift(path))
