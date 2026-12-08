@@ -141,9 +141,9 @@ class MLPClockBrain(MLPBrain):
 
 
 class MLPCameraBrain(MLPBrain):
-    # These values are somewhat arbitrary
-    lower_hsv = (175 // 2, 150, 150)
-    upper_hsv = (10 // 2, 255, 255)
+    # Yellow: These values are somewhat arbitrary
+    lower_hsv = (36 // 2, 150, 150)
+    upper_hsv = (80 // 2, 255, 255)
 
     cam_width = 240
     cam_height = 240
